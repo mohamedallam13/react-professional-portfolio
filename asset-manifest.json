@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/react-professional-portfolio/static/css/main.5b49294d.css",
-    "main.js": "/react-professional-portfolio/static/js/main.1acbf38a.js",
+    "main.js": "/react-professional-portfolio/static/js/main.d0d7bfa0.js",
     "static/media/react.png": "/react-professional-portfolio/static/media/react.6ef7531429fa78c6182f.png",
     "static/media/afi.jpg": "/react-professional-portfolio/static/media/afi.89c1af932ded0104f07c.jpg",
     "static/media/kroo.jpg": "/react-professional-portfolio/static/media/kroo.85f4165d25db6daf6621.jpg",
@@ -12,9 +12,9 @@
     "static/media/portfolio-portrait.webp": "/react-professional-portfolio/static/media/portfolio-portrait.71b1bf89db770f156c0b.webp",
     "static/media/gcp.png": "/react-professional-portfolio/static/media/gcp.00ff3705da1780bbae3f.png",
     "static/media/afi-erp.jpg": "/react-professional-portfolio/static/media/afi-erp.a3d50571c539ca20fbc7.jpg",
+    "static/media/sheets-management.jpg": "/react-professional-portfolio/static/media/sheets-management.1e40da39c88514193d72.jpg",
     "static/media/retro-sun.webp": "/react-professional-portfolio/static/media/retro-sun.52941149beb2ac1032ce.webp",
     "static/media/instapay.jpg": "/react-professional-portfolio/static/media/instapay.8a894ea05acf4223e2c3.jpg",
-    "static/media/tabulardb.jpg": "/react-professional-portfolio/static/media/tabulardb.7b183cd432e5f20cb006.jpg",
     "static/media/hellofresh.png": "/react-professional-portfolio/static/media/hellofresh.6530af04addcdfed1d6a.png",
     "static/media/afi-erp-thumbnail.jpg": "/react-professional-portfolio/static/media/afi-erp-thumbnail.f256ecf8de95201cd9b2.jpg",
     "static/media/gas.png": "/react-professional-portfolio/static/media/gas.c50a4ef7b0df138b8724.png",
@@ -38,10 +38,10 @@
     "static/media/typescript.svg": "/react-professional-portfolio/static/media/typescript.8d9549db1a0f5d73a35aa5dab48a09f9.svg",
     "index.html": "/react-professional-portfolio/index.html",
     "main.5b49294d.css.map": "/react-professional-portfolio/static/css/main.5b49294d.css.map",
-    "main.1acbf38a.js.map": "/react-professional-portfolio/static/js/main.1acbf38a.js.map"
+    "main.d0d7bfa0.js.map": "/react-professional-portfolio/static/js/main.d0d7bfa0.js.map"
   },
   "entrypoints": [
     "static/css/main.5b49294d.css",
-    "static/js/main.1acbf38a.js"
+    "static/js/main.d0d7bfa0.js"
   ]
 }
