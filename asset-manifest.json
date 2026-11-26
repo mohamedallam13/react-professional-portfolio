@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/react-professional-portfolio/static/css/main.92192595.css",
-    "main.js": "/react-professional-portfolio/static/js/main.2bb8be39.js",
+    "main.css": "/react-professional-portfolio/static/css/main.5b49294d.css",
+    "main.js": "/react-professional-portfolio/static/js/main.1021ec1e.js",
     "static/media/react.png": "/react-professional-portfolio/static/media/react.6ef7531429fa78c6182f.png",
     "static/media/afi.jpg": "/react-professional-portfolio/static/media/afi.89c1af932ded0104f07c.jpg",
     "static/media/kroo.jpg": "/react-professional-portfolio/static/media/kroo.85f4165d25db6daf6621.jpg",
@@ -16,6 +16,7 @@
     "static/media/instapay.jpg": "/react-professional-portfolio/static/media/instapay.8a894ea05acf4223e2c3.jpg",
     "static/media/tabulardb.jpg": "/react-professional-portfolio/static/media/tabulardb.7b183cd432e5f20cb006.jpg",
     "static/media/hellofresh.png": "/react-professional-portfolio/static/media/hellofresh.6530af04addcdfed1d6a.png",
+    "static/media/afi-erp-thumbnail.jpg": "/react-professional-portfolio/static/media/afi-erp-thumbnail.4e1fbf9e1c88af81f9c7.jpg",
     "static/media/gas.png": "/react-professional-portfolio/static/media/gas.c50a4ef7b0df138b8724.png",
     "static/media/nodejs.png": "/react-professional-portfolio/static/media/nodejs.85fedea58efe86438f00.png",
     "static/media/js.png": "/react-professional-portfolio/static/media/js.2e10b2a247e94504d12c.png",
@@ -36,11 +37,11 @@
     "static/media/supabase.svg": "/react-professional-portfolio/static/media/supabase.e18c4d2badbc612c0f2b496789643b73.svg",
     "static/media/typescript.svg": "/react-professional-portfolio/static/media/typescript.8d9549db1a0f5d73a35aa5dab48a09f9.svg",
     "index.html": "/react-professional-portfolio/index.html",
-    "main.92192595.css.map": "/react-professional-portfolio/static/css/main.92192595.css.map",
-    "main.2bb8be39.js.map": "/react-professional-portfolio/static/js/main.2bb8be39.js.map"
+    "main.5b49294d.css.map": "/react-professional-portfolio/static/css/main.5b49294d.css.map",
+    "main.1021ec1e.js.map": "/react-professional-portfolio/static/js/main.1021ec1e.js.map"
   },
   "entrypoints": [
-    "static/css/main.92192595.css",
-    "static/js/main.2bb8be39.js"
+    "static/css/main.5b49294d.css",
+    "static/js/main.1021ec1e.js"
   ]
 }
