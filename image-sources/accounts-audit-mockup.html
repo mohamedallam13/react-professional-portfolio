@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Accounts Audit and Control (recreated mock-up)</title>
+<style>
+:root{--bg:#111116;--surface:#1b1b23;--deep:#14141a;--line:#34343f;--ink:#f5f4f7;--muted:#bfbec8;--dim:#8d8c99;--accent:#f0a2c3;--warm:#ffd0a7;--green:#9fdcae;--red:#f08aa0;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;background:var(--bg);color:var(--ink);font-family:Roboto,Inter,Arial,sans-serif;overflow:hidden}
+.app{display:grid;grid-template-columns:1fr 410px;grid-template-rows:64px 1fr;width:1280px;height:720px}
+.top{grid-column:1/3;display:flex;align-items:center;gap:28px;padding:0 28px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{font-size:20px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);margin-right:10px}
+.tabs{display:flex;gap:6px;height:100%}
+.tabs span{display:flex;align-items:center;padding:0 14px;font-size:14px;color:var(--muted);border-bottom:3px solid transparent;margin-top:3px}
+.tabs .on{color:var(--ink);border-color:var(--accent)}
+.right{margin-left:auto;display:flex;gap:10px}
+.pill{font-size:12.5px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--deep);white-space:nowrap}
+.main{padding:20px 24px 16px 28px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi small{display:block;font-size:12.5px;color:var(--muted)}
+.kpi b{display:block;font-size:34px;font-weight:600;margin-top:2px;letter-spacing:-.02em}
+.kpi.hot b{color:var(--accent)}
+.kpi.warm b{color:var(--warm)}
+.sources{display:flex;align-items:center;gap:8px}
+.sources label{font-size:12.5px;color:var(--dim);margin-right:4px}
+.chip{display:flex;align-items:center;gap:7px;font-size:13px;padding:6px 12px;border-radius:999px;background:var(--deep);border:1px solid var(--line);color:var(--ink)}
+.chip:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.filters{display:flex;gap:10px;align-items:center}
+.sel{font-size:13px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--deep);color:var(--muted)}
+.sel:after{content:" ▾";color:var(--dim)}
+.search{flex:1;font-size:13px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--deep);color:var(--dim)}
+.count{font-size:12.5px;color:var(--dim);white-space:nowrap}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+th{text-align:left;font-weight:500;font-size:12px;color:var(--dim);padding:11px 14px;background:var(--deep);border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.06em}
+td{padding:16px 14px;border-bottom:1px solid var(--line);color:var(--muted);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.acct{color:var(--ink);font-family:"DejaVu Sans Mono",monospace;font-size:13px}
+td.hl{background:rgba(240,162,195,.08)}
+.sev{font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;border:1px solid}
+.high{color:var(--red);border-color:rgba(240,138,160,.5)}.med{color:var(--warm);border-color:rgba(255,208,167,.5)}.low{color:var(--muted);border-color:var(--line)}
+.chat{background:var(--surface);border-left:1px solid var(--line);display:flex;flex-direction:column;padding:20px 20px 16px;gap:14px}
+.chat h2{font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.chat h2 span{font-size:12px;font-weight:500;color:var(--green);border:1px solid rgba(159,220,174,.45);padding:3px 10px;border-radius:999px}
+.me{align-self:flex-end;max-width:88%;background:var(--accent);color:#281223;padding:11px 14px;border-radius:14px 14px 4px 14px;font-size:14px;line-height:1.4;font-weight:500}
+.tools{display:flex;flex-direction:column;gap:7px}
+.tools small{font-size:12px;color:var(--dim)}
+.tool{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;font-size:12.5px;color:var(--green);border:1px solid rgba(159,220,174,.45);border-radius:999px;padding:5px 12px;background:var(--deep)}
+.tool:before{content:"⚙";font-size:12px}
+.bot{margin-bottom:6px;background:var(--deep);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:13px 15px;font-size:14px;line-height:1.5;color:var(--ink)}
+.bot em{font-style:normal;font-family:"DejaVu Sans Mono",monospace;font-size:12.5px;color:var(--accent)}
+.bot p+p{margin-top:8px;color:var(--muted);font-size:13px}.bot ul{list-style:none;margin:10px 0}.bot li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}.bot li:last-child{border-bottom:1px solid var(--line)}
+.input{margin-top:auto;border:1px solid var(--line);border-radius:10px;background:var(--deep);padding:12px 14px;font-size:13px;color:var(--dim)}
+.mark{position:absolute;left:28px;bottom:14px;font-size:11px;color:var(--dim);opacity:.85;letter-spacing:.02em}
+</style></head><body>
+<div class="app">
+ <div class="top">
+  <div class="brand"><i></i>Accounts Audit and Control</div>
+  <div class="tabs"><span class="on">Overview</span><span>Findings</span><span>Cross-system</span><span>Stale paid access</span><span>Unmatched</span></div>
+  <div class="right"><span class="pill">Data as of: sample</span><span class="pill">Role: Admin</span></div>
+ </div>
+ <div class="main">
+  <div class="kpis">
+   <div class="kpi"><small>Accounts reviewed</small><b>24</b></div>
+   <div class="kpi hot"><small>Cross-system mismatches</small><b>2</b></div>
+   <div class="kpi warm"><small>Stale paid licenses</small><b>2</b></div>
+   <div class="kpi"><small>Inactive accounts</small><b>2</b></div>
+  </div>
+  <div class="sources"><label>Sources</label><span class="chip">Identity</span><span class="chip">Collaboration</span><span class="chip">Workforce</span><span class="chip">Membership</span><span class="chip">Usage</span></div>
+  <div class="filters"><span class="sel">Severity: All</span><span class="sel">Source: All</span><span class="search">Search accounts…</span><span class="count">6 findings</span></div>
+  <table>
+   <thead><tr><th>Severity</th><th>Account</th><th>Issue</th><th>Sources</th><th>Last activity</th></tr></thead>
+   <tbody>
+    <tr><td><span class="sev high">High</span></td><td class="acct hl">user-0142@example.com</td><td>Paid license, no use</td><td>Collab · Usage</td><td>112 days ago</td></tr>
+    <tr><td><span class="sev high">High</span></td><td class="acct hl">user-0099@example.com</td><td>Paid license, no use</td><td>Collab · Usage</td><td>97 days ago</td></tr>
+    <tr><td><span class="sev med">Medium</span></td><td class="acct">user-0087@example.com</td><td>Status differs across systems</td><td>Identity · Workforce</td><td>14 days ago</td></tr>
+    <tr><td><span class="sev med">Medium</span></td><td class="acct">user-0033@example.com</td><td>Workforce record unmatched</td><td>Workforce · Identity</td><td>No data</td></tr>
+    <tr><td><span class="sev low">Low</span></td><td class="acct">user-0178@example.com</td><td>Inactive account</td><td>Usage</td><td>64 days ago</td></tr>
+    <tr><td><span class="sev low">Low</span></td><td class="acct">user-0061@example.com</td><td>Inactive account</td><td>Usage</td><td>71 days ago</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <div class="chat">
+  <h2>Ask the audit agent <span>Read-only</span></h2>
+  <div class="me">Which paid licenses haven’t been used in 90 days?</div>
+  <div class="tools"><small>Tool calls (read-only)</small><span class="tool">stale paid access</span><span class="tool">account details</span></div>
+  <div class="bot"><p>Two accounts in the sample have a paid license with no activity for 90 days or more:</p><ul><li><em>user-0142@example.com</em><span>112 days</span></li><li><em>user-0099@example.com</em><span>97 days</span></li></ul><p>Both are the first two rows in the findings table.</p></div>
+  <div class="input">Ask about accounts, findings, or teams…</div>
+ </div>
+</div>
+<div class="mark">Recreated mock-up · sample data</div>
+</body></html>
