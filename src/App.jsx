@@ -71,10 +71,12 @@ function ProjectCard({ project }) {
           <summary>How it works</summary>
           <p>{project.details}</p>
         </details>
-        <a className="project-link" href={project.url}>
-          {project.linkLabel ?? `Visit ${project.name}`}
-          {project.linkLabel && <span className="sr-only"> for {project.name}</span>}
-        </a>
+        {project.url && (
+          <a className="project-link" href={project.url}>
+            {project.linkLabel ?? `Visit ${project.name}`}
+            {project.linkLabel && <span className="sr-only"> for {project.name}</span>}
+          </a>
+        )}
       </div>
     </article>
   );

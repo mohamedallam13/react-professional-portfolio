@@ -3,6 +3,9 @@ import widely from './images/projects/widely.jpg';
 import afi from './images/projects/afi.jpg';
 import afiErp from './images/projects/afi-erp.jpg';
 import afiErpThumbnail from './images/projects/afi-erp-thumbnail.jpg';
+import processMining from './images/projects/process-mining.png';
+import accountsAudit from './images/projects/hellofresh-audit.png';
+import reconciliation from './images/projects/reconciliation.png';
 import kroo from './images/projects/kroo.jpg';
 import instapay from './images/projects/instapay.jpg';
 import sheetsManagement from './images/projects/sheets-management.jpg';
@@ -49,6 +52,32 @@ export const technologies = [
 ];
 
 export const projects = [
+  {
+    name: 'Process Mining Agent Evals',
+    category: 'AI projects',
+    kind: 'Open-source AI agent',
+    image: processMining,
+    alt: 'A process map with a bottleneck and a rework loop beside a terminal showing an agent run',
+    imageLabel: 'Illustrative example on a synthetic event log',
+    description: 'An AI agent that finds bottlenecks, rework, and out-of-order steps in order-to-cash event logs, then gets scored against a known answer key.',
+    details: 'The agent calls pm4py process-mining tools exposed over MCP, so it works from structured results instead of raw files. An eval harness compares its findings with problems planted in synthetic logs, and one scenario hides a prompt-injection attempt in the data. Runs happen in a sandbox, and a CI regression gate catches changes that make results worse.',
+    tags: ['Python', 'pm4py', 'MCP', 'Gemini', 'Evals', 'Docker'],
+    // The repository is not public yet; publish it before deploying this entry.
+    url: 'https://github.com/mohamedallam13/process-mining-agent-evals',
+    linkLabel: 'View on GitHub',
+  },
+  {
+    name: 'Accounts Audit and Control',
+    category: 'AI projects',
+    kind: 'Internal tool at HelloFresh',
+    image: accountsAudit,
+    alt: 'Schematic of an accounts audit dashboard with five data sources feeding a findings list beside an AI chat panel',
+    imageLabel: 'Schematic with placeholder labels, no real data',
+    description: 'A dashboard that reconciles identity, collaboration, workforce, membership, and usage data to show account mismatches and stale paid access. A built-in Gemini chat agent answers questions about the findings.',
+    details: 'I built it in Google Apps Script, with Microsoft Entra ID among the data sources. The agent answers each question by calling 11 read-only tools in a bounded loop, and the server checks the caller’s role on every request.',
+    tags: ['Google Apps Script', 'Gemini', 'Tool calling', 'Role checks'],
+    // Internal tool: no public link.
+  },
   {
     name: 'Cairo Confessions',
     category: 'AI projects',
@@ -110,6 +139,18 @@ export const projects = [
     tags: ['Vue', 'JavaScript', 'Cloudflare Pages', 'Operations software'],
     url: kroo,
     linkLabel: 'View dashboard screenshot',
+  },
+  {
+    name: 'Payment-to-Cash Reconciliation',
+    category: 'Business systems',
+    kind: 'Finance automation for two businesses',
+    image: reconciliation,
+    alt: 'Flow diagram from bank feed to ingest, matching, and daily settlement, with 92% auto-match',
+    imageLabel: 'Flow diagram, no bank data shown',
+    description: 'Bank payments reach the books without manual matching. A bank feed triggers receipt-to-transfer matching that auto-matches 92% of payments, and statements settle automatically each day.',
+    details: 'An event-driven bank feed records each payment once, so repeated events cannot create duplicates. Matching pairs receipts with transfers, and a daily job settles the statements. The services use least-privilege database access. I built it for CIB and KROO.',
+    tags: ['Event-driven', 'Idempotent ingestion', 'Least privilege', 'Automation'],
+    // Private system: no public link.
   },
   {
     name: 'InstaPay Receipt Parser',
