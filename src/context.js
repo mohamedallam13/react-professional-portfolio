@@ -1,24 +1,30 @@
-
-
-import { createContext, useReducer } from "react";
+import { createContext, useLayoutEffect, useReducer } from 'react';
 
 export const ThemeContext = createContext();
 
-const INITIAL_STATE = { outrun: false };
+const storageKey = 'portfolio-theme';
 
-const themeReducer = (state, action) => {
-    switch (action.type) {
-        case "TOGGLE":
-            return { outrun: !state.outrun };
-        default:
-            return state;
+function initialTheme() {
+  try {
+    return { outrun: window.localStorage.getItem(storageKey) !== 'vapourwave' };
+  } catch {
+    return { outrun: true };
+  }
+}
+
+function themeReducer(state, action) {
+  return action.type === 'TOGGLE' ? { outrun: !state.outrun } : state;
+}
+
+export function ThemeProvider({ children }) {
+  const [state, dispatch] = useReducer(themeReducer, undefined, initialTheme);
+  useLayoutEffect(() => {
+    try {
+      window.localStorage.setItem(storageKey, state.outrun ? 'outrun' : 'vapourwave');
+    } catch {
+      // Theme switching also works with browser storage disabled.
     }
-};
+  }, [state.outrun]);
 
-export const ThemeProvider = (props) => {
-    const [state, dispatch] = useReducer(themeReducer, INITIAL_STATE);
-
-    return (
-        <ThemeContext.Provider value={{ state, dispatch }}>{props.children}</ThemeContext.Provider>
-    );
-};
+  return <ThemeContext.Provider value={{ state, dispatch }}>{children}</ThemeContext.Provider>;
+}
