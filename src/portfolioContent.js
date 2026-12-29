@@ -1,4 +1,5 @@
 import cairoConfessions from './images/projects/cc.jpg';
+import letsGoOut from './images/projects/lets-go-out.jpg';
 import widely from './images/projects/widely.jpg';
 import afi from './images/projects/afi.jpg';
 import afiErp from './images/projects/afi-erp.jpg';
@@ -89,6 +90,19 @@ export const projects = [
     details: 'Submissions land in a database and go through an OpenAI editorial audit. Google Apps Script schedules eligible Facebook posts through Meta Graph API. High-performing posts become Instagram carousels using Gemini and a Cloud Run renderer.',
     tags: ['OpenAI', 'Gemini', 'Cloud Run', 'Meta Graph API'],
     url: 'https://app.cairoconfessions.com/',
+  },
+  {
+    name: 'Let’s Go Out',
+    category: 'AI projects',
+    kind: 'Cairo events guide',
+    image: letsGoOut,
+    alt: 'Let’s Go Out listing of upcoming events in Cairo',
+    imageLabel: 'Live website',
+    description: 'A guide to events in Cairo, from concerts and theatre to workshops, alongside the gatherings Cairo Confessions has run since 2013.',
+    details: 'Collectors check venue and ticketing sites every day. Claude reads event posters shared on Instagram and turns them into structured listings. Clear events are published automatically and uncertain ones are held for review. The site runs in English and Arabic on Cloudflare Workers and Supabase.',
+    tags: ['Claude', 'TypeScript', 'React', 'Supabase', 'Cloudflare'],
+    url: 'https://letsgoout.cairoconfessions.com/',
+    linkLabel: 'See events in Cairo',
   },
   {
     name: 'Widely',
